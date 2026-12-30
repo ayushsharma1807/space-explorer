@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Space Explorer: Explore Beyond the Known</title>
+<meta name="description" content="Explore the eight planets with real NASA photographs and clear science. Created by Ayush Sharma, The Young Explorer.">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--void:#02030a;--navy:#0a1030;--violet:#7b4dff;--blue:#35b6ff;--ink:#eef1ff;--mute:#a9b1d6}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{background:radial-gradient(ellipse at 80% 10%,#2a1466 0,transparent 45%),radial-gradient(ellipse at 0 55%,#0b2a5c 0,transparent 40%),var(--void);color:var(--ink);font:16px/1.65 Sora,system-ui,sans-serif}
+#stars{position:fixed;inset:0;width:100%;height:100%;z-index:-1}
+a{color:var(--blue)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.skip{position:absolute;left:-999px}.skip:focus{left:10px;top:10px;z-index:9;background:#000;padding:8px}
+nav{position:fixed;bottom:calc(10px + env(safe-area-inset-bottom,0px));left:10px;right:10px;margin:auto;max-width:max-content;z-index:5;display:flex;gap:4px;overflow-x:auto;padding:8px;border-radius:40px;background:rgba(10,16,48,.75);backdrop-filter:blur(14px);border:1px solid #ffffff22}
+nav a{color:var(--ink);text-decoration:none;white-space:nowrap;padding:6px 14px;border-radius:30px;font-size:14px}
+nav a:hover{background:var(--violet)}
+section{max-width:1100px;margin:auto;padding:80px 20px}
+h1{font-size:clamp(3rem,13vw,8rem);line-height:.95;font-weight:800;letter-spacing:-.04em}
+h2{font-size:clamp(1.8rem,5vw,3rem);line-height:1.15;margin-bottom:14px}
+p{max-width:65ch}
+#home{min-height:100svh;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden;max-width:none;padding:100px max(20px,calc((100% - 1060px)/2)) 40px}
+#home>*{position:relative}
+#home .world{position:absolute;right:-20vmin;bottom:-25vmin;width:85vmin;border-radius:50%;mix-blend-mode:screen;opacity:.75;animation:drift 40s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(-30px,-25px) scale(1.05)}}
+.tag{font-size:clamp(1.1rem,3vw,1.6rem);margin:18px 0 28px;color:var(--mute)}
+.btn{display:inline-block;align-self:flex-start;background:linear-gradient(90deg,var(--violet),#166bd8);color:#fff;padding:14px 28px;border-radius:40px;text-decoration:none;font-weight:600}
+.quick{display:flex;flex-wrap:wrap;gap:10px;margin-top:40px}
+.quick a,.glass{background:rgba(20,26,70,.6);border:1px solid #ffffff20;backdrop-filter:blur(10px)}
+.quick a{padding:10px 18px;border-radius:12px;text-decoration:none;color:var(--ink)}
+.picker{display:grid;grid-template-columns:repeat(auto-fit,minmax(78px,1fr));gap:8px;margin:28px 0 16px}
+.picker button{background:none;border:2px solid transparent;border-radius:16px;color:var(--ink);font:inherit;font-size:13px;padding:8px 4px;cursor:pointer}
+.picker button[aria-pressed=true]{border-color:var(--blue);background:var(--navy)}
+.ph{width:64px;height:64px;object-fit:cover;border-radius:50%;background:#000;display:block;margin:auto}
+.glass{border-radius:24px;padding:24px}
+#profile{display:grid;gap:24px}
+#profile figure img{width:100%;aspect-ratio:1;object-fit:contain;background:#000;border-radius:18px}
+figcaption{font-size:12px;color:var(--mute)}
+dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:18px 0}
+dt{color:var(--mute);font-size:13px}dd{font-weight:600}
+@media(min-width:760px){#profile{grid-template-columns:2fr 3fr}}
+.plan{list-style:none;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin-top:24px}
+.plan li{border-left:3px solid var(--violet);padding:4px 14px;scroll-margin-top:90px}
+.plan li:target{background:var(--navy)}
+.card{border-radius:28px;padding:32px;margin:24px 0;background:radial-gradient(circle at 90% 0,#5a2fd0aa,transparent 55%),linear-gradient(160deg,#101a4d,#050716);border:1px solid #ffffff30}
+.card h3{font-size:2rem}
+blockquote{font-size:1.25rem;margin:22px 0;border-left:3px solid var(--blue);padding-left:16px;max-width:40ch}
+.story{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+footer{text-align:center;padding:30px 20px;color:var(--mute);font-size:13px}
+footer p{margin:auto}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+.tab[hidden]{display:none}.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin-top:24px}
+.grid img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:14px;background:#000}
+nav a[aria-current]{background:var(--violet)}footer{padding-bottom:100px}
+select,#quiz button{font:inherit;color:var(--ink);background:var(--navy);border:1px solid #ffffff40;border-radius:12px;padding:8px 12px}#quiz button{display:block;width:100%;margin:8px 0;text-align:left;cursor:pointer}#quiz button.ok{background:#146c43}#quiz button.no{background:#8b2635}
+input,textarea,#js,#jl button{font:inherit;color:var(--ink);background:var(--navy);border:1px solid #ffffff40;border-radius:10px;padding:6px 10px}#hole{margin:14px auto;border-radius:50%;background:#000;box-shadow:0 0 18px 6px #ffa63d,0 0 50px 14px var(--violet)}#jl{padding-left:18px}
+nav{top:50%;bottom:auto;transform:translateY(-50%);left:auto;right:68px;margin:0;flex-direction:column;border-radius:24px;max-height:80vh;overflow-y:auto;display:none}
+nav.open{display:flex}nav a:active{transform:scale(.95)}
+#menu{position:fixed;right:8px;top:50%;z-index:6;writing-mode:vertical-rl;padding:14px 8px;border-radius:30px;backdrop-filter:blur(14px)}
+#menu,.search button,.search input,.ctl button,#dlg button,#sr button{font:inherit;color:var(--ink);background:rgba(10,16,48,.85);border:1px solid #ffffff33;border-radius:30px;cursor:pointer}
+#menu:hover,.ctl button:hover,.search button:hover{background:var(--violet)}
+.search{margin-bottom:24px;max-width:600px}.search div{display:flex;gap:6px;flex-wrap:wrap}.search input{flex:1;min-width:200px;padding:12px 18px}.search button{padding:8px 16px}
+#sr{list-style:none}#sr button{width:100%;text-align:left;margin-top:6px;padding:8px 16px;border-radius:14px}
+#view{height:min(70vh,520px);border-radius:18px;overflow:hidden;background:#000;touch-action:none}
+#stage:fullscreen{overflow:auto;background:var(--void)}.ctl{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.ctl button{padding:6px 12px;font-size:14px}
+#dlg{margin:auto;width:min(92vw,620px);max-height:85vh;color:var(--ink);background:var(--navy)}#dlg img{width:100%;max-height:280px;object-fit:contain;background:#000}#dlg button{padding:6px 14px;margin:4px}
+nav{top:64px;right:10px;transform:none;max-height:calc(100vh - 84px)}
+#menu{top:calc(10px + env(safe-area-inset-top,0px));right:10px;writing-mode:horizontal-tb;padding:10px 16px}
+</style>
+</head>
+<body>
+<a class="skip" href="#solar">Skip to content</a>
+<canvas id="stars" aria-hidden="true"></canvas>
+<button id="menu" aria-expanded="false" aria-controls="mainnav">✦ Menu</button>
+<nav id="mainnav" aria-label="Main">
+<a href="#home">🏠 Home</a><a href="#solar">🪐 Planets</a><a href="#stars-tab">⭐ Stars</a><a href="#deep">🌌 Galaxies</a><a href="#events">📅 Events</a><a href="#missions">🚀 Missions</a><a href="#explore">🎮 Explore</a><a href="#gaze">🔭 Stargazing</a><a href="#developer">Developer</a>
+</nav>
+<main>
+<section id="home">
+<img class="world" src="https://science.nasa.gov/wp-content/uploads/2024/03/jupiter-marble-pia22946-16x9-1.jpg?w=1600&format=jpeg" alt="">
+<h1>SPACE<br>EXPLORER</h1>
+<p class="tag">Explore Beyond the Known.</p>
+<div class="search"><label for="sq">Search the universe</label><div><input id="sq" type="search" placeholder="Try Europa, M31, Halley" autocomplete="off"><button id="sgo">Search</button><button id="sx">Clear</button></div><ul id="sr" aria-live="polite"></ul></div>
+<a class="btn" href="#solar">Explore the Universe</a>
+<div class="quick"><a href="#solar">Planets</a><a href="#deep">Galaxies</a><a href="#stars-tab">Stars</a><a href="#explore">Experiences</a></div>
+</section>
+
+<section class="tab" id="solar">
+<h2>The eight planets</h2>
+<p>Choose a world to open its profile. Planets are listed in order from the Sun.</p>
+<div class="picker" id="picker"></div>
+<article class="glass" id="profile" aria-live="polite"></article>
+<p><small>Moon counts checked 29 December 2026 against published JPL-based tallies; new discoveries change them. Other figures are rounded. See <a href="https://science.nasa.gov/solar-system/planets/">NASA Science</a>.</small></p>
+</section>
+
+<section class="tab" id="stars-tab"><h2>Famous stars</h2><p>Distances are approximate. Visibility is for India, in the evening.</p><div class="grid" id="g-stars"></div></section>
+<section class="tab" id="deep"><h2>Galaxies and nebulae</h2><div class="grid" id="g-deep"></div></section>
+<section class="tab" id="events"><h2>Sky events in 2027</h2><p>Times are India time. Check again closer to each date.</p><div class="grid" id="g-events"></div></section>
+<section class="tab" id="missions"><h2>Upcoming missions</h2><p>Status as of 29 December 2026. Launch dates often move.</p><div class="grid" id="g-missions"></div></section>
+<section class="tab" id="explore"><h2>Explore</h2><div class="glass" id="stage"><h3>3D Solar System</h3><div id="view" role="img" aria-label="Interactive 3D model of the Sun and planets">Loading 3D model…</div>
+<p class="ctl"><button id="pl">Pause</button><button id="rs">Reset view</button><button id="fs">Full screen</button><label>Speed <input id="sp" type="range" min="0" max="5" step="0.1" value="1"></label></p><p class="ctl" id="focus"></p><div id="info" aria-live="polite"></div>
+<p><small>Drag to rotate, pinch or scroll to zoom, two fingers or right-drag to pan. Sizes and distances are compressed, not to scale. Surfaces are drawn illustrations, not photographs, and motion is simplified, not real-time.</small></p></div><div class="grid">
+<div class="glass"><h3>Cosmic distance calculator</h3><p><label>From <select id="from"></select></label></p><p><label>To <select id="to"></select></label></p><div id="out" aria-live="polite"></div></div>
+<div class="glass"><h3>Black hole explorer</h3><p><label for="mass">Mass</label><br><input id="mass" type="range" min="0.5" max="10" step="0.1" value="1" style="width:100%"></p><div id="hole" aria-hidden="true"></div><div id="bh" aria-live="polite"></div></div>
+<div class="glass"><h3>Space quiz</h3><div id="quiz" aria-live="polite"></div></div>
+</div></section>
+<section class="tab" id="gaze"><h2>Stargazing</h2><div class="grid">
+<div class="glass"><h3>Start here</h3><p>Find a dark, safe spot and give your eyes 20 minutes to adjust. Planets usually shine steadily, while stars twinkle. Start with Orion in winter: its three belt stars point towards Sirius.</p><p>Binoculars (7×50 or 10×50) are a good first buy. For a telescope, the width of the lens or mirror matters more than magnification. Never point either at the Sun without a certified solar filter.</p></div>
+<div class="glass"><h3>Checklist</h3><p><label><input type="checkbox"> Weather and Moon phase checked</label><br><label><input type="checkbox"> An adult knows where I am</label><br><label><input type="checkbox"> Warm clothes and water</label><br><label><input type="checkbox"> Red torch</label><br><label><input type="checkbox"> Sky map and notebook</label></p></div>
+<div class="glass"><h3>Observation journal</h3><p><label>Date<br><input type="date" id="jd"></label></p><p><label>What I saw<br><textarea id="jt" rows="3" style="width:100%"></textarea></label></p><p><button id="js">Save entry</button></p><p id="jm" role="status"></p><ul id="jl"></ul></div>
+</div></section>
+<section aria-labelledby="next">
+<h2 id="next">What’s launching next</h2>
+<p>This is the first release. These parts are planned and not built yet.</p>
+<ul class="plan"><li><b>Experiences</b><br>3D Solar System, sky and black hole explorers, Mission Control.</li><li><b>Discoveries</b><br>NASA, ISRO and ESA news.</li><li><b>Constellations</b><br>A sky explorer with star patterns.</li></ul>
+</section>
+
+<section id="developer">
+<h2>The Young Explorer</h2>
+<div class="card">
+<h3>Ayush Sharma</h3>
+<p>Founder &amp; Developer of Space Explorer<br>India 🇮🇳<br>Teenage space explorer and developer</p>
+<blockquote>“Curious about the universe, inspired by the stars, and always exploring beyond the known.”</blockquote>
+<p>Space Explorer was created by a young astronomy enthusiast who wants the wonders of the universe to be open to everyone, and easy to understand.</p>
+</div>
+<div class="story">
+<div><h3>The story</h3><p>It starts with a simple habit: looking up and asking questions. What is that bright dot? How far away is it? This site gathers answers in one place, so the next curious person can find them.</p></div>
+<div><h3>Mission</h3><p>To explain astronomy in clear language, backed by trusted sources and real images.</p></div>
+<div><h3>Vision</h3><p>A universe that anyone can explore, whatever their age or background, starting with a phone and a clear night.</p></div>
+</div>
+</section>
+</main>
+<dialog id="dlg" class="glass"></dialog>
+<footer><p>Images: NASA and partner missions. Space Explorer is an independent educational project and is not affiliated with NASA.</p></footer>
+<script>
+const N='https://science.nasa.gov/wp-content/uploads/2024/03/',A='https://images-assets.nasa.gov/image/';
+// name, image, credit, description, diameter km, distance million km, orbit, rotation, temperature, atmosphere, moons, fact, missions
+const P=[
+['Mercury',N+'pia15162-mercury-basins-messenger-16x9-1.jpg?w=900&format=jpeg','MESSENGER (enhanced colour)','The smallest planet and closest to the Sun, a cratered rocky world with a large iron core.','4,879','57.9','88 days','58.6 Earth days','−180 to 430 °C','Extremely thin exosphere','0','One solar day lasts about 176 Earth days, two Mercury years.','Mariner 10, MESSENGER, BepiColombo'],
+['Venus',A+'PIA00271/PIA00271~medium.jpg','Magellan radar mosaic (false colour)','A rocky planet close to Earth in size, wrapped in thick clouds with a runaway greenhouse effect.','12,104','108.2','225 days','243 Earth days, backwards','About 465 °C','Mostly carbon dioxide; sulfuric acid clouds','0','It is the hottest planet, even though Mercury is nearer the Sun.','Venera, Magellan, Akatsuki'],
+['Earth',N+'blue-marble-apollo-17-16x9-1.jpg?w=900&format=jpeg','Apollo 17','Our home, the only world known to support life, with liquid water across most of its surface.','12,756','149.6','365.25 days','23.9 hours','Average 15 °C','Nitrogen and oxygen','1','About 71% of the surface is covered by water.','Apollo, Landsat, ISS, ISRO EOS satellites'],
+['Mars',N+'mars-full-globe-16x9-1.jpg?w=900&format=jpeg','NASA','A cold desert world coloured by iron oxide, with signs that water once flowed there.','6,792','227.9','687 days','24.6 hours','Average about −60 °C','Thin, mostly carbon dioxide','2','Olympus Mons is the largest volcano known in the Solar System.','Viking, Curiosity, Perseverance, ISRO Mangalyaan'],
+['Jupiter',N+'jupiter-marble-pia22946-16x9-1.jpg?w=900&format=jpeg','Juno','The largest planet, a gas giant with banded clouds and powerful storms.','142,984','778.6','11.9 years','9.9 hours','About −110 °C at cloud tops','Hydrogen and helium','115','The Great Red Spot is a storm wider than Earth.','Pioneer, Voyager, Galileo, Juno, Europa Clipper, JUICE'],
+['Saturn',A+'PIA11141/PIA11141~medium.jpg','Cassini','A gas giant famous for its bright rings of ice and rock.','120,536','1,434','29.4 years','10.7 hours','About −140 °C at cloud tops','Hydrogen and helium','293','Its average density is lower than that of water.','Pioneer 11, Voyager, Cassini–Huygens'],
+['Uranus',N+'uranus-pia18182-16x9-1.jpg?w=900&format=jpeg','Voyager 2','An ice giant tipped about 98°, so it rolls around the Sun on its side.','51,118','2,871','84 years','17.2 hours, backwards','About −195 °C','Hydrogen, helium, methane','29','Each pole gets about 42 years of sunlight, then 42 of darkness.','Voyager 2'],
+['Neptune',N+'pia01492-neptune-full-disk-16x9-1.jpg?w=900&format=jpeg','Voyager 2','The farthest planet, a cold blue ice giant with extremely fast winds.','49,528','4,495','165 years','16.1 hours','About −200 °C','Hydrogen, helium, methane','16','It was predicted by mathematics before it was seen in 1846.','Voyager 2']];
+const picker=document.getElementById('picker'),box=document.getElementById('profile');
+function img(p,cls){return `<img ${cls?'class="ph"':''} src="${p[1]}" alt="${cls?'':p[0]+' photographed by '+p[2]}" loading="lazy">`}
+function show(i){
+const p=P[i],L=['Diameter (km)','From the Sun (million km)','Orbital period','Rotation period','Temperature','Atmosphere','Known moons'];
+box.innerHTML=`<figure>${img(p)}<figcaption>Image: NASA, ${p[2]}</figcaption></figure><div><h2>${p[0]}</h2><p>${p[3]}</p><dl>${L.map((l,k)=>`<div><dt>${l}</dt><dd>${p[k+4]}</dd></div>`).join('')}</dl><p><b>Did you know?</b> ${p[11]}</p><p><b>Missions:</b> ${p[12]}</p></div>`;
+[...picker.children].forEach((b,k)=>b.setAttribute('aria-pressed',k===i));
+}
+P.forEach((p,i)=>{const b=document.createElement('button');b.innerHTML=img(p,1)+p[0];b.onclick=()=>show(i);picker.append(b)});
+show(2);
+const c=document.getElementById('stars'),x=c.getContext('2d'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;let S=[];
+function size(){c.width=innerWidth;c.height=innerHeight;S=Array.from({length:150},()=>[Math.random()*c.width,Math.random()*c.height,Math.random()*1.4+.3,Math.random()*6]);draw(0)}
+function draw(t){x.clearRect(0,0,c.width,c.height);for(const s of S){x.globalAlpha=.55+.4*Math.sin(t/900+s[3]);x.fillStyle='#fff';x.fillRect(s[0],s[1],s[2],s[2])}}
+function loop(t){draw(t);requestAnimationFrame(loop)}
+addEventListener('resize',size);size();if(!still)requestAnimationFrame(loop);
+
+const E=[['38–261','Brilliant morning or evening “star”, easy by eye'],['Our home','Look down'],['55–401','Reddish dot, easy by eye when well placed']];
+const V={Mercury:['77–222','Hard: low in twilight just after sunset or before sunrise'],Venus:E[0],Earth:E[1],Mars:E[2],Jupiter:['589–968','Very bright, easy by eye; binoculars show four moons'],Saturn:['1,200–1,660','Easy by eye; rings need a small telescope'],Uranus:['2,580–3,150','Needs binoculars and a star chart'],Neptune:['4,300–4,700','Needs a telescope']};
+const base=show;
+show=function(i){base(i);const v=V[P[i][0]];box.querySelector('dl').insertAdjacentHTML('beforeend',`<div><dt>From Earth (million km)</dt><dd>${v[0]}</dd></div><div><dt>Visibility</dt><dd>${v[1]}</dd></div>`)};
+[...picker.children].forEach((b,i)=>b.onclick=()=>show(i));show(2);
+// cards: name, distance, description, visibility, image search
+const C={stars:[
+['Sun','149.6 million km','A yellow dwarf and our nearest star.','Daytime. Never look at it without certified solar protection.','Sun SDO'],
+['Sirius','8.6 light-years','Brightest star in the night sky, with a white dwarf companion.','Best January to March.','Sirius star Hubble'],
+['Vega','25 light-years','Blue-white star in Lyra.','Best July to October.','Vega star'],
+['Polaris','About 430 light-years','The North Star, a yellow supergiant.','All year, low in the north; lower the farther south you are.','Polaris star'],
+['Betelgeuse','About 550 light-years','Red supergiant in Orion that will one day explode as a supernova.','Best December to March.','Betelgeuse'],
+['Rigel','About 860 light-years','Blue supergiant marking Orion’s foot.','Best December to March.','Rigel Orion star']],
+deep:[
+['Milky Way','We are inside it; centre about 26,000 light-years','Our barred spiral galaxy.','Faint band from dark sites; the bright core is best April to September.','Milky Way galaxy'],
+['Andromeda Galaxy','2.5 million light-years','Nearest large galaxy to ours.','Faint smudge from dark sites, October to December.','Andromeda galaxy'],
+['Whirlpool Galaxy','About 31 million light-years','Spiral galaxy interacting with a smaller neighbour.','Telescope, spring.','Whirlpool galaxy M51'],
+['Orion Nebula','About 1,340 light-years','A nearby nursery where stars are forming.','Binoculars, December to March.','Orion Nebula'],
+['Eagle Nebula','About 6,500 light-years','Home of the Pillars of Creation.','Telescope, summer.','Eagle Nebula pillars'],
+['Carina Nebula','About 7,500 light-years','Huge star-forming region with massive stars.','Southern sky; low or hidden from much of India.','Carina Nebula'],
+['Crab Nebula','About 6,500 light-years','Remains of a supernova recorded in 1054, with a neutron star inside.','Telescope, winter.','Crab Nebula']]};
+for(const k in C)for(const c of C[k]){const a=document.createElement('article');a.className='glass';a.innerHTML=`<img alt="${c[0]}" loading="lazy"><figcaption></figcaption><h3>${c[0]}</h3><p><b>Distance:</b> ${c[1]}</p><p>${c[2]}</p><p><b>Visibility:</b> ${c[3]}</p>`;document.getElementById('g-'+k).append(a);
+photo(c[0],a.querySelector('img'),a.querySelector('figcaption'))}
+function cards(id,list){document.getElementById(id).innerHTML=list.map(c=>`<article class="glass"><b>${c[0]}</b><h3>${c[1]}</h3><p>${c[2]}</p></article>`).join('')}
+cards('g-events',[
+['About 3–4 January','Quadrantid meteors','Best before dawn, low in the north-east. Dark, nearly moonless sky.'],
+['About 11 February','Jupiter at opposition','Visible all night and at its best.'],
+['About 19 February','Mars at opposition','A bright reddish point, visible all night.'],
+['20–21 February','Penumbral lunar eclipse','Before dawn on the 21st. Very faint shading.'],
+['2 August','Partial solar eclipse','Total elsewhere, partial from India. In Delhi about 3:53–5:02 pm. Use certified eclipse glasses.'],
+['About 12–13 August','Perseid meteors','Best after midnight; monsoon clouds may block the view.'],
+['About 18 October','Saturn at opposition','Visible all night.'],
+['About 14 December','Geminid meteors','A strong shower, but bright moonlight will hide many meteors.']]);
+cards('g-missions',[
+['ISRO · February 2027 or later','Gaganyaan-1','Uncrewed test flight for India’s human spaceflight programme.'],
+['ESA · planned April 2027','PLATO','Telescope to find planets around Sun-like stars.'],
+['NASA · not before mid-2027','Artemis III','Crewed test in Earth orbit of docking with Moon landers.'],
+['ISRO · target 2028','First crewed Gaganyaan','India’s first human spaceflight from its own soil.']]);
+
+// average distance from the Sun, million km
+const W=[['Mercury',57.9],['Venus',108.2],['Earth',149.6],['Mars',227.9],['Jupiter',778.6],['Saturn',1434],['Uranus',2871],['Neptune',4495]];
+const from=document.getElementById('from'),to=document.getElementById('to'),out=document.getElementById('out');
+for(const s of [from,to])W.forEach((w,i)=>s.add(new Option(w[0],i)));from.value=2;to.value=3;
+const n=v=>v.toLocaleString('en-IN',{maximumFractionDigits:1});
+function time(hours){return hours<1?n(hours*60)+' minutes':hours<48?n(hours)+' hours':hours<24*730?n(hours/24)+' days':n(hours/8766)+' years'}
+function calc(){const a=W[from.value][1],b=W[to.value][1];if(a===b){out.textContent='Choose two different planets.';return}
+const near=Math.abs(a-b),far=a+b;out.innerHTML=`<p><b>${n(near)} to ${n(far)} million km</b>, depending on where the planets are.</p><p>Time to cover the shortest gap in a straight line:</p><ul>`+[['Light',1079252849],['Probe at 58,000 km/h',58000],['Jet at 900 km/h',900],['Car at 100 km/h',100]].map(s=>`<li>${s[0]}: ${time(near*1e6/s[1])}</li>`).join('')+'</ul><p><small>Real spacecraft follow curved paths and take different times.</small></p>'}
+from.onchange=to.onchange=calc;calc();
+// question, options, index of answer, explanation
+const Q=[
+['Which is the hottest planet?',['Mercury','Venus','Mars'],1,'Venus traps heat under its thick atmosphere.'],
+['Which planet has the most known moons?',['Jupiter','Uranus','Saturn'],2,'Saturn leads by a wide margin.'],
+['What does a light-year measure?',['Time','Distance','Brightness'],1,'It is how far light travels in a year.'],
+['Which is the brightest star in the night sky?',['Sirius','Polaris','Vega'],0,'Sirius is the brightest.'],
+['What can a massive star leave behind after a supernova?',['A white dwarf','A neutron star','A planet'],1,'Very massive cores can also become black holes.'],
+['What was India’s first Mars mission?',['Chandrayaan-1','Aditya-L1','Mangalyaan'],2,'Mangalyaan reached Mars orbit in 2014.'],
+['Which galaxy do we live in?',['Andromeda','Milky Way','Whirlpool'],1,'The Solar System is inside the Milky Way.'],
+['Which planet spins tipped on its side?',['Uranus','Neptune','Mars'],0,'Uranus is tilted about 98 degrees.']];
+const quiz=document.getElementById('quiz');let q=0,score=0;
+function ask(){if(q===Q.length){quiz.innerHTML=`<p><b>You scored ${score} out of ${Q.length}.</b></p><button>Play again</button>`;quiz.querySelector('button').onclick=()=>{q=score=0;ask()};return}
+const [t,o,ans,why]=Q[q];quiz.innerHTML=`<p>Question ${q+1} of ${Q.length}. Score ${score}.</p><p><b>${t}</b></p>`+o.map(x=>`<button>${x}</button>`).join('')+'<div></div>';
+const B=[...quiz.querySelectorAll('button')];B.forEach((b,i)=>b.onclick=()=>{B.forEach(x=>x.disabled=true);B[ans].classList.add('ok');if(i===ans)score++;else b.classList.add('no');quiz.lastChild.innerHTML=`<p>${i===ans?'Correct.':'Not quite.'} ${why}</p><button>Next</button>`;quiz.lastChild.querySelector('button').onclick=()=>{q++;ask()}})}
+ask();
+
+// slider is the power of ten of the mass in Suns
+const mass=document.getElementById('mass'),hole=document.getElementById('hole'),bh=document.getElementById('bh');
+function bhole(){const m=10**mass.value,r=2.95*m;hole.style.width=hole.style.height=(20+mass.value*11)+'px';
+const kind=m<100?'Stellar black hole, formed when a massive star collapses':m<1e5?'Intermediate-mass black hole, still rare in observations':'Supermassive black hole, found at the centres of galaxies';
+bh.innerHTML=`<p><b>${Math.round(m).toLocaleString('en-IN')} times the Sun’s mass</b><br>Event horizon radius: ${Math.round(r).toLocaleString('en-IN')} km (non-spinning)<br>${kind}.</p><p><small>The event horizon is the boundary that not even light can escape from. Sagittarius A*, in our galaxy, is about 4 million Suns; M87*, the first ever imaged, about 6.5 billion. Circle size is not to scale.</small></p>`}
+mass.oninput=bhole;bhole();
+const jd=document.getElementById('jd'),jt=document.getElementById('jt'),jl=document.getElementById('jl'),jm=document.getElementById('jm');
+let log=[];try{log=JSON.parse(localStorage.getItem('journal'))||[]}catch(e){}
+function store(){try{localStorage.setItem('journal',JSON.stringify(log));jm.textContent='Saved on this device.'}catch(e){jm.textContent='This browser cannot save. Entries will be lost on closing.'}}
+function list(){jl.textContent='';log.forEach((e,i)=>{const li=document.createElement('li'),d=document.createElement('button');li.textContent=`${e.d||'No date'}: ${e.t} `;d.textContent='Delete';d.onclick=()=>{log.splice(i,1);store();list()};li.append(d);jl.append(li)})}
+document.getElementById('js').onclick=()=>{if(!jt.value.trim()){jm.textContent='Write what you saw first.';return}log.unshift({d:jd.value,t:jt.value.trim()});jt.value='';store();list()};
+list();
+
+function real(x){return x.links&&!/artist|illustration|concept|simulat|animation/i.test(JSON.stringify(x.data[0]))}
+const menu=document.getElementById('menu'),navEl=document.getElementById('mainnav');
+function openMenu(o){navEl.classList.toggle('open',o);menu.setAttribute('aria-expanded',o)}
+menu.onclick=()=>openMenu(!navEl.classList.contains('open'));navEl.onclick=e=>{if(e.target.tagName==='A')openMenu(false)};addEventListener('keydown',e=>{if(e.key==='Escape')openMenu(false)});
+// search database: name, category, other names, overview, size/distance, discovery
+const X=`Pluto|Dwarf planet|134340|Icy world in the Kuiper Belt, visited by New Horizons in 2015.|About 2,377 km wide|Clyde Tombaugh, 1930
+Ceres|Dwarf planet|1 Ceres|Largest object in the asteroid belt.|About 940 km wide|Giuseppe Piazzi, 1801
+Moon|Natural satellite|Luna|Earth’s only natural moon.|3,475 km wide, about 384,400 km away|Known since prehistory
+Io|Moon of Jupiter|Jupiter I|The most volcanically active world known.|About 3,640 km wide|Galileo, 1610
+Europa|Moon of Jupiter|Jupiter II|Icy moon with strong evidence of an ocean below.|About 3,120 km wide|Galileo, 1610
+Ganymede|Moon of Jupiter|Jupiter III|Largest moon in the Solar System.|About 5,270 km wide|Galileo, 1610
+Titan|Moon of Saturn|Saturn VI|Has a thick atmosphere and lakes of liquid methane and ethane.|About 5,150 km wide|Christiaan Huygens, 1655
+Enceladus|Moon of Saturn|Saturn II|Sprays water-rich plumes from an underground ocean.|About 500 km wide|William Herschel, 1789
+Orion|Constellation|Ori, the Hunter|Recognised by its three-star belt.|Stars lie at very different distances|Ancient
+Ursa Major|Constellation|UMa, Great Bear|Contains the Big Dipper, or Saptarishi.|Stars lie at different distances|Ancient
+Scorpius|Constellation|Sco, Scorpion|Curved pattern with the red star Antares.|Stars lie at different distances|Ancient
+Sagittarius A*|Black hole|Sgr A*|Supermassive black hole at the Milky Way’s centre.|About 26,000 light-years away|Radio source found in 1974
+M87*|Black hole|Messier 87 black hole|First black hole to be imaged, by the Event Horizon Telescope.|About 55 million light-years away|Image released 2019
+Vesta|Asteroid|4 Vesta|Large rocky asteroid studied by Dawn.|About 525 km wide|Heinrich Olbers, 1807
+Bennu|Asteroid|101955|OSIRIS-REx brought a sample of it to Earth in 2023.|About 500 m wide|LINEAR survey, 1999
+Halley’s Comet|Comet|1P/Halley|Returns about every 76 years; next due in 2061.|Nucleus about 15 km long|Return predicted by Edmond Halley
+67P|Comet|Churyumov–Gerasimenko|Orbited by ESA’s Rosetta, which released the Philae lander.|About 4 km wide|1969
+Voyager 1|Space mission|NASA probe|Launched 1977, now in interstellar space.|The most distant human-made object|Launched by NASA
+Chandrayaan-3|Space mission|ISRO|Landed near the Moon’s south polar region in August 2023.|Lander and rover|Launched by ISRO
+James Webb Space Telescope|Space mission|JWST|Infrared observatory launched in 2021.|About 1.5 million km from Earth|NASA, ESA and CSA`.split('\n').map(l=>l.split('|'));
+const DB=[...P.map(p=>[p[0],'Planet','',p[3],`${p[4]} km wide; ${p[5]} million km from the Sun`,p[0]==='Uranus'?'William Herschel, 1781':p[0]==='Neptune'?'Johann Galle, 1846':p[0]==='Earth'?'Our home':'Known since antiquity',p[11]]),...C.stars.map(c=>[c[0],'Star','',c[2],c[1],'Known since antiquity']),...C.deep.map((c,i)=>[c[0],i<3?'Galaxy':'Nebula',c[4],c[2],c[1],'See references']),...X];
+const sq=document.getElementById('sq'),sr=document.getElementById('sr'),dlg=document.getElementById('dlg');
+function find(){const t=sq.value.trim().toLowerCase().replace(/'/g,'’');sr.innerHTML='';if(!t)return;const m=DB.filter(d=>(d[0]+' '+d[1]+' '+d[2]).toLowerCase().includes(t)).slice(0,8);
+for(const d of m){const li=document.createElement('li'),b=document.createElement('button');b.textContent=`${d[0]} · ${d[1]}`;b.onclick=()=>profile(d);li.append(b);sr.append(li)}}
+// online lookup for anything outside the local list
+let timer;
+const esc=s=>s.replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+async function online(){const t=sq.value.trim();if(t.length<2)return;
+const note=document.createElement('li');note.textContent='Searching online…';sr.append(note);
+try{const u='https://en.wikipedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrlimit=10&prop=extracts&exintro&explaintext&exlimit=10&gsrsearch='+encodeURIComponent(t);
+const j=await(await fetch(u)).json();if(sq.value.trim()!==t||!note.isConnected)return;
+const astro=/planet|moon|star|galax|nebula|constellation|asteroid|comet|black hole|astronom|spacecraft|space (telescope|mission|probe|station)|orbit|cluster|quasar|pulsar|meteor/i;
+const res=Object.values(j.query?.pages||{}).sort((a,b)=>a.index-b.index).filter(p=>astro.test(p.extract||'')&&!DB.some(d=>d[0]===p.title)).slice(0,5);
+note.textContent=res.length||sr.children.length>1?'':'No space object found. Check the spelling.';
+for(const p of res){const li=document.createElement('li'),b=document.createElement('button');b.textContent=p.title+' · online';b.onclick=()=>profile([esc(p.title),'From Wikipedia','',esc(p.extract.slice(0,700))+'… <a target="_blank" rel="noopener" href="https://en.wikipedia.org/?curid='+p.pageid+'">Read the article (CC BY-SA)</a>','See the article','See the article']);li.append(b);sr.append(li)}
+}catch(e){note.textContent='Online search needs an internet connection.'}}
+sq.oninput=()=>{find();clearTimeout(timer);timer=setTimeout(online,400)};document.getElementById('sgo').onclick=()=>{clearTimeout(timer);find();online()};sq.onkeydown=e=>{if(e.key==='Enter'&&sr.querySelector('button'))sr.querySelector('button').click()};document.getElementById('sx').onclick=()=>{sq.value='';find();sq.focus()};
+function profile(d){const q=encodeURIComponent(d[0]),rel=DB.filter(x=>x[1]===d[1]&&x!==d).slice(0,3);
+dlg.innerHTML=`<button id="back">← Back</button><h2>${d[0]}</h2><p><b>${d[1]}</b> ${d[2]}</p><img alt="${d[0]}" hidden><small id="cap">Loading image…</small><p>${d[3]}</p><p><b>Size and location:</b> ${d[4]}</p><p><b>Discovery:</b> ${d[5]}</p>${d[6]?`<p><b>Fact:</b> ${d[6]}</p>`:''}<p>Related: <span id="rel"></span></p><p>Further reading: <a target="_blank" rel="noopener" href="https://science.nasa.gov/?s=${q}">NASA Science search</a></p><p><small>Check important facts against NASA or ESA.</small></p>`;
+dlg.querySelector('#back').onclick=()=>dlg.close();rel.forEach(r=>{const b=document.createElement('button');b.textContent=r[0];b.onclick=()=>profile(r);dlg.querySelector('#rel').append(b)});
+const im=dlg.querySelector('img'),cap=dlg.querySelector('#cap');
+photo(d[0],im,cap);
+if(!dlg.open)dlg.showModal()}
+// 3D model
+const view=document.getElementById('view');
+function start3d(){
+const T=THREE,R=new T.WebGLRenderer({antialias:true});view.textContent='';view.append(R.domElement);R.setPixelRatio(Math.min(devicePixelRatio,1.5));
+const sc=new T.Scene(),cam=new T.PerspectiveCamera(50,1,.1,2000);sc.add(new T.AmbientLight(0xffffff,.25),new T.PointLight(0xffffff,1.4));
+function tex(cols){const c=document.createElement('canvas');c.width=256;c.height=128;const g=c.getContext('2d');for(let y=0;y<128;y+=4){g.fillStyle=cols[Math.floor(y/12)%cols.length];g.fillRect(0,y,256,4)}for(let i=0;i<300;i++){g.fillStyle=cols[i%cols.length];g.beginPath();g.arc(Math.random()*256,Math.random()*128,Math.random()*5,0,7);g.fill()}return new T.CanvasTexture(c)}
+const look=[['#8d8a86','#6f6b66','#a9a49c'],['#e3c27a','#d1a85c','#efd9a0'],['#1d5fbf','#1d5fbf','#3d8b4f','#e8f0f5'],['#b5532f','#9a4124','#c96f45'],['#d9b38c','#a8744f','#efe2cc','#c89a74'],['#e8d29c','#cfb37a','#f0e0b4'],['#9fdde3','#92d3da'],['#3f66d6','#3558bd']];
+const size=[.6,1,1.05,.8,2.6,2.2,1.6,1.55],dist=[6,8.5,11,14,19,25,30,35],period=[.24,.62,1,1.88,11.86,29.4,84,165],spin=[.02,-.005,1,.97,2.4,2.2,-1.4,1.5];
+const sun=new T.Mesh(new T.SphereGeometry(3.5,32,24),new T.MeshBasicMaterial({map:tex(['#ffb12b','#ff8c1a','#ffd35c'])}));sc.add(sun);const hit=[sun];
+const M=P.map((p,i)=>{const m=new T.Mesh(new T.SphereGeometry(size[i],32,24),new T.MeshStandardMaterial({map:tex(look[i]),roughness:1}));m.userData.i=i;m.userData.a=i*2.2;
+const o=new T.Mesh(new T.RingGeometry(dist[i]-.03,dist[i]+.03,128),new T.MeshBasicMaterial({color:0x35b6ff,side:2,transparent:true,opacity:.3}));o.rotation.x=Math.PI/2;sc.add(o,m);
+if(i===5){const r=new T.Mesh(new T.RingGeometry(2.8,4.3,64),new T.MeshBasicMaterial({color:0xcbb892,side:2,transparent:true,opacity:.7}));r.rotation.x=1.2;m.add(r)}hit.push(m);return m});
+let th,ph,rad,tgt=new T.Vector3(),follow=null,run=!matchMedia('(prefers-reduced-motion:reduce)').matches,last=0;
+function reset(){follow=null;tgt.set(0,0,0);th=0;ph=1;rad=75}reset();
+const info=document.getElementById('info');
+function pick(m){follow=m;rad=m===sun?20:Math.max(7,m.geometry.parameters.radius*6);if(m===sun){info.innerHTML='<h3>Sun</h3><p>Diameter about 1,392,700 km. Surface about 5,500 °C. A yellow dwarf about 4.6 billion years old.</p>';return}
+const p=P[m.userData.i];info.innerHTML=`<h3>${p[0]}</h3><p>Diameter ${p[4]} km · ${p[5]} million km from the Sun · Orbit ${p[6]} · Rotation ${p[7]} · ${p[8]} · Known moons: ${p[10]}</p><p>${p[11]}</p>`}
+hit.forEach((m,i)=>{const b=document.createElement('button');b.textContent=i?P[i-1][0]:'Sun';b.onclick=()=>pick(m);document.getElementById('focus').append(b)});
+const pl=document.getElementById('pl');pl.textContent=run?'Pause':'Play';pl.onclick=()=>{run=!run;pl.textContent=run?'Pause':'Play'};document.getElementById('rs').onclick=reset;
+document.getElementById('fs').onclick=()=>{const s=document.getElementById('stage');if(document.fullscreenElement)document.exitFullscreen();else if(s.requestFullscreen)s.requestFullscreen();else info.textContent='Full screen is not supported on this device.'};
+const el=R.domElement,pts=new Map();let moved=0;
+const zoom=f=>rad=Math.min(150,Math.max(5,rad*f));
+function pan(x,y){follow=null;const k=rad/600;tgt.addScaledVector(new T.Vector3().setFromMatrixColumn(cam.matrix,0),-x*k).addScaledVector(new T.Vector3().setFromMatrixColumn(cam.matrix,1),y*k)}
+el.onpointerdown=e=>{el.setPointerCapture(e.pointerId);pts.set(e.pointerId,e);if(pts.size===1)moved=0};
+el.onpointermove=e=>{const o=pts.get(e.pointerId);if(!o)return;const x=e.clientX-o.clientX,y=e.clientY-o.clientY;moved+=Math.abs(x)+Math.abs(y);
+if(pts.size===2){const q=[...pts.values()].find(v=>v.pointerId!==e.pointerId);zoom(Math.hypot(o.clientX-q.clientX,o.clientY-q.clientY)/(Math.hypot(e.clientX-q.clientX,e.clientY-q.clientY)||1));pan(x/2,y/2);moved=99}
+else if(e.buttons&2)pan(x,y);else{th-=x*.008;ph=Math.min(3,Math.max(.15,ph-y*.008))}pts.set(e.pointerId,e)};
+el.onpointerup=e=>{pts.delete(e.pointerId);if(moved<6){const b=el.getBoundingClientRect(),ray=new T.Raycaster();ray.setFromCamera({x:(e.clientX-b.left)/b.width*2-1,y:1-(e.clientY-b.top)/b.height*2},cam);const f=ray.intersectObjects(hit)[0];if(f)pick(f.object)}};
+el.onpointercancel=e=>pts.delete(e.pointerId);el.oncontextmenu=e=>e.preventDefault();el.addEventListener('wheel',e=>{e.preventDefault();zoom(e.deltaY>0?1.1:.9)},{passive:false});
+function frame(t){requestAnimationFrame(frame);const dt=Math.min((t-last)/1000,.05)||0;last=t;if(!view.clientWidth)return;
+if(el.width!==Math.floor(view.clientWidth*R.getPixelRatio())){R.setSize(view.clientWidth,view.clientHeight);cam.aspect=view.clientWidth/view.clientHeight;cam.updateProjectionMatrix()}
+const v=run?dt*document.getElementById('sp').value:0;M.forEach((m,i)=>{m.userData.a+=v*.5/period[i];m.position.set(Math.cos(m.userData.a)*dist[i],0,-Math.sin(m.userData.a)*dist[i]);m.rotation.y+=v*spin[i]});
+if(follow)tgt.lerp(follow.position,.1);cam.position.set(tgt.x+rad*Math.sin(ph)*Math.sin(th),tgt.y+rad*Math.cos(ph),tgt.z+rad*Math.sin(ph)*Math.cos(th));cam.lookAt(tgt);R.render(sc,cam)}
+requestAnimationFrame(frame)}
+new IntersectionObserver((en,o)=>{if(!en[0].isIntersecting)return;o.disconnect();const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';s.onload=()=>{try{start3d()}catch(e){view.textContent='3D is not supported on this device.'}};s.onerror=()=>view.textContent='3D library could not load. Check your connection and reload.';document.head.append(s)}).observe(view);
+// exact article for each object, so a picture can't come from a loose keyword search
+function photo(name,im,cap){const TITLE={Mercury:'Mercury (planet)',Io:'Io (moon)',Europa:'Europa (moon)',Ganymede:'Ganymede (moon)',Titan:'Titan (moon)',Ceres:'Ceres (dwarf planet)',Orion:'Orion (constellation)','M87*':'Messier 87',Vesta:'4 Vesta',Bennu:'101955 Bennu','Halley’s Comet':"Halley's Comet",'67P':'67P/Churyumov–Gerasimenko'};
+const t=(TITLE[name]||name).replace(/ /g,'_');
+fetch('https://en.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(t)).then(r=>r.json()).then(j=>{im.onerror=()=>{im.hidden=true;if(cap)cap.textContent='Image unavailable.'};im.src=j.thumbnail.source;im.hidden=false;if(cap)cap.innerHTML=`Source and credit: <a target="_blank" rel="noopener" href="${j.content_urls.desktop.page}">Wikipedia article</a>`}).catch(()=>{if(cap)cap.textContent='Image unavailable.'})}
+P.forEach((p,i)=>photo(p[0],picker.children[i].querySelector('img')));
+const shown=show;show=function(i){shown(i);photo(P[i][0],box.querySelector('figure img'),box.querySelector('figcaption'))};
+[...picker.children].forEach((b,i)=>b.onclick=()=>show(i));show(2);
+const tabs=[...document.querySelectorAll('.tab')];
+function route(){const id=location.hash.slice(1),t=tabs.find(s=>s.id===id)||tabs[0];tabs.forEach(s=>s.hidden=s!==t);document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));if(tabs.includes(document.getElementById(id)))t.scrollIntoView()}
+addEventListener('hashchange',route);route();
+</script>
+</body>
+</html>
